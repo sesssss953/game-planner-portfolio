@@ -254,6 +254,32 @@ tbody td:first-child{white-space:nowrap;font-weight:700}th{background:#f0ede5;fo
     padding-top:44px;
   }
 }
+
+/* AI-assisted match simulation portfolio section */
+.sim-intro{max-width:850px;color:var(--muted)}
+.sim-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.sim-kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.sim-kpi strong{display:block;font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.04em}
+.sim-kpi span{font-size:12px;color:var(--muted)}
+.sim-bars{display:grid;gap:13px;margin:18px 0}
+.sim-bar-row{display:grid;grid-template-columns:88px 1fr 52px;gap:10px;align-items:center;font-size:13px}
+.sim-bar-track{height:12px;background:#ece9e1;border-radius:99px;overflow:hidden}
+.sim-bar-fill{height:100%;border-radius:99px;background:#6f9276}
+.sim-bar-fill.warn{background:#d98a6f}
+.sim-bar-fill.blue{background:#7e9fbd}
+.sim-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 4px}
+.sim-table th,.sim-table td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sim-table th{color:var(--muted);font-weight:700;background:#f7f5ef}
+.sim-table td strong{white-space:nowrap}
+.sim-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.sim-flow div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:112px}
+.sim-flow b{display:block;margin-bottom:5px}
+.sim-flow small{color:var(--muted);line-height:1.5}
+.sim-note{font-size:12px;color:var(--muted)}
+.sim-highlight{border-left:4px solid var(--accent);padding:14px 18px;background:#fbf0e9;border-radius:0 12px 12px 0;margin:14px 0}
+.sim-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;background:#f1efe9;padding:2px 5px;border-radius:5px}
+@media(max-width:760px){.sim-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-table{font-size:12px}.sim-table th,.sim-table td{padding:8px 6px}.sim-bar-row{grid-template-columns:70px 1fr 46px}}
+
 </style></head><body><div class="wrap">
 <header class="nav"><a class="logo" href="index.html">LEI CHUN<span> ✳</span></a><a class="back" href="index.html#work">← 返回作品集</a></header>
 
@@ -851,14 +877,156 @@ tbody td:first-child{white-space:nowrap;font-weight:700}th{background:#f0ede5;fo
   </p>
 </article>
 </div>
+</section>
+
+<section class="section" id="ai-simulation">
+  <div class="head">
+    <div>
+      <div class="kicker">07 / AI-ASSISTED SIMULATION</div>
+      <h2>自动对战系统与数值验证</h2>
+    </div>
+    <p>从玩法规则出发，借助 AI 搭建可重复运行的比赛模拟，通过批量数据观察阵容、战术与教练技能的实际效果。</p>
+  </div>
+
+  <p class="sim-intro">我希望减少人工逐局试玩和手动记录的成本，因此尝试让 AI 辅助生成 Lua 比赛逻辑与模拟脚本，批量运行对局并自动汇总数据。AI 负责提高执行与记录效率；测试目标、对照条件、异常判断和后续调整方向仍由我来确定。</p>
+
+  <div class="sim-kpis">
+    <div class="sim-kpi"><strong>5V5</strong><span>双方各 5 名球员，含门将</span></div>
+    <div class="sim-kpi"><strong>90 秒</strong><span>单场比赛模拟时长</span></div>
+    <div class="sim-kpi"><strong>800 场</strong><span>自动模拟报告统计规模</span></div>
+    <div class="sim-kpi"><strong>27/27</strong><span>功能验收断言通过，Lua 错误为 0</span></div>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="num">01 / WHY AUTOMATION</div>
+      <h3>为什么使用 AI 跑数据？</h3>
+      <ul>
+        <li><b>效率：</b>快速完成大量重复对局，减少人工逐局测试。</li>
+        <li><b>记录：</b>自动汇总胜负、进球、射门、传球、抢断和扑救等指标。</li>
+        <li><b>可比性：</b>固定规则与随机种子，便于复现和比较不同方案。</li>
+        <li><b>定位：</b>当结果异常时，可以继续追查属性计算和比赛事件的调用关系。</li>
+      </ul>
+      <p class="small">自动化不等于结论自动正确。模拟规则、样本条件和指标解释仍需要人工检查。</p>
+    </article>
+    <article class="card">
+      <div class="num">02 / TEST SETUP</div>
+      <h3>测试框架与观察维度</h3>
+      <ul>
+        <li><b>阵容：</b>全速度、全力量、全技巧、均衡型。</li>
+        <li><b>战术：</b>进攻、防守、快速反击。</li>
+        <li><b>教练技能：</b>超鹅行动、铁壁防守、对方静止。</li>
+        <li><b>指标：</b>胜/平/负、场均进失球、射门、传球、抢断、扑救。</li>
+        <li><b>公平性：</b>镜像阵容、主客场互换、固定随机种子。</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="num">03 / SIMULATION PIPELINE</div>
+    <h3>从规则到可复现数据</h3>
+    <div class="sim-flow">
+      <div><b>① 明确测试问题</b><small>提出阵容、战术或技能的验证目标，确定控制变量。</small></div>
+      <div><b>② AI 辅助实现</b><small>借助 DeepSeek 与 Maker 环境生成、修改 Lua 逻辑和测试脚本。</small></div>
+      <div><b>③ 批量运行</b><small>通过 sim_runner 重复运行比赛，固定随机种子并自动记录指标。</small></div>
+      <div><b>④ 分析与回归</b><small>比较结果、追查异常原因，修复后重新运行对照测试。</small></div>
+    </div>
+    <p class="small">主要脚本与模块：<span class="sim-code">Balance.lua</span>、<span class="sim-code">Roster.lua</span>、<span class="sim-code">Formulas.lua</span>、<span class="sim-code">MatchSim.lua</span>、<span class="sim-code">sim_runner.lua</span>。代码由 AI 辅助生成和修改，我主要负责提出需求、定义验证维度、检查结果与推动迭代。</p>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
+    <article class="card">
+      <div class="num">04 / FIRST ROUND</div>
+      <h3>首轮阵容对比：技巧型偏强，速度型偏弱</h3>
+      <p>四类阵容各进行 120 场测试。首轮结果显示，技巧型胜率最高，速度型最低，说明不同属性定位在实际比赛中存在明显表现差异。</p>
+      <div class="sim-bars">
+        <div class="sim-bar-row"><span>均衡型</span><div class="sim-bar-track"><div class="sim-bar-fill" style="width:54.2%"></div></div><b>54.2%</b></div>
+        <div class="sim-bar-row"><span>速度型</span><div class="sim-bar-track"><div class="sim-bar-fill warn" style="width:40.8%"></div></div><b>40.8%</b></div>
+        <div class="sim-bar-row"><span>力量型</span><div class="sim-bar-track"><div class="sim-bar-fill blue" style="width:50.8%"></div></div><b>50.8%</b></div>
+        <div class="sim-bar-row"><span>技巧型</span><div class="sim-bar-track"><div class="sim-bar-fill" style="width:61.7%"></div></div><b>61.7%</b></div>
+      </div>
+      <p class="sim-note">样本：每类阵容 120 场。该结果用于发现差异，不直接等同于最终平衡结论。</p>
+    </article>
+    <article class="card">
+      <div class="num">05 / TACTIC TEST</div>
+      <h3>战术对比：快速反击表现偏强</h3>
+      <table class="sim-table">
+        <thead><tr><th>战术</th><th>胜率</th><th>初步观察</th></tr></thead>
+        <tbody>
+          <tr><td>进攻</td><td><strong>48.3%</strong></td><td>进攻表现居中</td></tr>
+          <tr><td>防守</td><td><strong>41.7%</strong></td><td>对进攻战术时失球偏高</td></tr>
+          <tr><td>快速反击</td><td><strong>60.0%</strong></td><td>胜率明显领先</td></tr>
+        </tbody>
+      </table>
+      <p class="small">首轮测试提示反击战术可能偏强、防守战术偏弱；因此需要结合对阵条件和关键事件数据继续分析，而不是只看单一胜率。</p>
+    </article>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="num">06 / ROOT CAUSE ANALYSIS</div>
+    <h3>关键发现：推进能力计算完成，却没有进入实际事件判定</h3>
+    <p>追查首轮异常时，我检查了属性计算结果与比赛事件的调用关系，发现 <span class="sim-code">Formulas.Effective</span> 已计算 <span class="sim-code">progress</span>，但 <span class="sim-code">MatchSim</span> 的传球、突破、抢断、射门和扑救等事件判定并未实际使用该能力。速度属性主要影响球员跑位速度，没有充分影响实际比赛中的推进结果。</p>
+    <div class="sim-highlight"><b>问题不只是“速度数值太低”。</b><br>如果属性已经计算，却没有接入对应的行为判定，直接提高属性数值并不能解决根本问题。需要先检查数值从配置、公式到事件判定的完整链路。</div>
+    <p><b>修复方向：</b>明确速度与推进的职责边界：速度影响追球、回追和移动效率；推进能力影响持球向前推进、突破防线和创造进攻机会。随后检查战术修正及教练技能是否真正作用于相关判定。</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="num">07 / REGRESSION TEST</div>
+    <h3>修复后回归：速度型得到改善，但技巧型仍明显领先</h3>
+    <p>修复推进判定后，重新进行四类阵容对比。下表为修复前后各 120 场的胜率变化：</p>
+    <table class="sim-table">
+      <thead><tr><th>阵容</th><th>修复前</th><th>修复后</th><th>变化</th></tr></thead>
+      <tbody>
+        <tr><td>均衡型</td><td>54.2%</td><td><strong>56.7%</strong></td><td>+2.5 个百分点</td></tr>
+        <tr><td>速度型</td><td>40.8%</td><td><strong>50.8%</strong></td><td>+10.0 个百分点</td></tr>
+        <tr><td>力量型</td><td>50.8%</td><td><strong>47.5%</strong></td><td>−3.3 个百分点</td></tr>
+        <tr><td>技巧型</td><td>61.7%</td><td><strong>75.8%</strong></td><td>+14.1 个百分点</td></tr>
+      </tbody>
+    </table>
+    <p class="small">修复让速度属性的实际作用得到体现，但技巧型胜率进一步上升，说明系统仍存在新的平衡问题，不能将“修复成功”理解为“整体平衡完成”。</p>
+    <div class="sim-highlight"><b>回归测试结论：</b>先修复系统逻辑，再观察数值表现；一个问题解决后，仍需重新评估其他属性、战术和阵容之间的关系。</div>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
+    <article class="card">
+      <div class="num">08 / SKILL EFFECT</div>
+      <h3>教练技能是否真正改变比赛？</h3>
+      <table class="sim-table">
+        <tbody>
+          <tr><td>超鹅行动</td><td>场均进球 3.10 → 4.18</td></tr>
+          <tr><td>对方静止</td><td>对手推进次数 39.6 → 33.7</td></tr>
+          <tr><td>快速反击</td><td>推进次数 41.2 → 46.5</td></tr>
+        </tbody>
+      </table>
+      <p class="small">这些对照用于检查技能和战术效果是否进入比赛逻辑，具体数值需结合对应测试条件理解。</p>
+    </article>
+    <article class="card">
+      <div class="num">09 / VALIDATION</div>
+      <h3>功能验收与公平性检查</h3>
+      <ul>
+        <li>8 项核心功能验收，断言 27/27 通过，Lua 错误为 0。</li>
+        <li>检查双方 5 名球员与门将、跑位、传球、抢断、射门、扑救、比分和结算。</li>
+        <li>通过镜像阵容和主客场互换观察先开球等因素带来的偏差。</li>
+        <li>保留 <span class="sim-code">sim_runner.lua</span> 作为可重复运行的测试入口。</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="callout" style="margin-top:14px">
+    <h3>我的工作与 AI 的分工</h3>
+    <p><b>我负责：</b>提出自动模拟需求、明确测试问题和控制条件、选择观察指标、比较数据、识别异常，并根据结果确定下一轮排查与验证方向。</p>
+    <p><b>AI 辅助：</b>生成和修改 Lua 模块与模拟脚本、执行批量对局、自动记录和汇总测试数据。</p>
+    <p class="small">项目说明：本节展示的是自动对战模拟与数值验证版本的实际测试记录；它与前文网页原型及玩法策划案的实现范围并不完全相同。抽卡收集、碎片养成和局内道具等其他系统仍需分别验证。模拟数据为阶段性结果，不代表最终平衡结论。</p>
+  </div>
+</section>
 
 <section class="section">
   <div class="head">
     <div>
-      <div class="kicker">07 / VALIDATION PLAN</div>
+      <div class="kicker">08 / VALIDATION PLAN</div>
       <h2>待验证问题与测试计划</h2>
     </div>
-    <p>通过明确测试目标、控制变量与记录关键指标，为后续数值调整和玩法迭代提供依据。</p>
+    <p>自动对战核心逻辑已完成阶段性模拟与回归测试；本节聚焦尚未完成验证的收集养成、局内道具与长期资源循环。</p>
   </div>
 
   <div class="risk">
@@ -900,7 +1068,7 @@ tbody td:first-child{white-space:nowrap;font-weight:700}th{background:#f0ede5;fo
     </p>
   </div>
 </section>
-<section class="section"><div class="head"><div><div class="kicker">08 / PROTOTYPE SCOPE</div><h2>当前原型范围</h2></div></div><div class="callout"><h3>原型定位：验证核心体验的基础演示</h3><p>根据原始方案说明，当前 Demo 使用 AI 辅助搭建，主要用于演示基础玩法与视觉表现；较复杂的系统部分仍以规则设计描述为主。因此，页面中的策划内容属于设计方案，不应被理解为所有机制都已在 Demo 中完整实现。后续可逐步补齐数值配置、战斗日志、对照测试与迭代记录。</p></div></section>
+<section class="section"><div class="head"><div><div class="kicker">09 / PROTOTYPE SCOPE</div><h2>当前原型范围</h2></div></div><div class="callout"><h3>原型定位：验证核心体验的基础演示</h3><p>网页原型用于展示基础界面与交互方向；自动对战模拟版本另行实现并完成了阶段性功能验收和数值测试。两者展示范围不同。抽卡收集、碎片养成和局内道具等机制仍以策划方案为主，尚未全部接入当前原型或完成验证。</p></div></section>
 <div class="hero-actions" style="padding-bottom:30px"><a class="btn primary" href="goosecute/index.html" target="_blank">试玩《鹅王杯》 ↗</a><a class="btn" href="index.html#work">返回作品集首页 ↗</a><a class="btn" href="鹅王杯策划方案.docx" download>下载 DOCX 原文 ↓</a></div>
 
 

@@ -529,25 +529,25 @@ tbody td:first-child{white-space:nowrap;font-weight:700}th{background:#f0ede5;fo
           <td>教练点产出</td>
           <td>每秒产生 1 点教练点。</td>
           <td>建立持续资源积累，为道具选择提供基础。</td>
-          <td><span class="goose-doc-tag">方案已定义</span></td>
+          <td><span class="goose-doc-tag"></span></td>
         </tr>
         <tr>
           <td>道具获取</td>
           <td>消耗教练点获取道具，具体消耗与道具效果需在数值表中进一步定义。</td>
           <td>让资源积累转化为成长决策。</td>
-          <td><span class="goose-doc-tag">待完善</span></td>
+          <td><span class="goose-doc-tag"></span></td>
         </tr>
         <tr>
           <td>重复角色</td>
           <td>重复获得的角色可转化为碎片。</td>
           <td>让重复获取也能为长期养成提供进展。</td>
-          <td><span class="goose-doc-tag">方案已定义</span></td>
+          <td><span class="goose-doc-tag"></span></td>
         </tr>
         <tr>
   <td>角色升星</td>
   <td>重复球员转化为 5 个对应球员碎片；1 星升 2 星需要 10 个碎片，2 星升 3 星需要 20 个，3 星升 4 星需要 30 个，最高 4 星。</td>
   <td>建立角色成长目标与资源规划空间，鼓励玩家持续收集和培养球员。</td>
-  <td><span class="goose-doc-tag">方案已定义，尚待原型验证</span></td>
+  <td><span class="goose-doc-tag">待原型验证</span></td>
 </tr>
         <tr>
           <td>自动对战</td>
@@ -681,7 +681,6 @@ tbody td:first-child{white-space:nowrap;font-weight:700}th{background:#f0ede5;fo
 </ul>
 <p class="small">
   以上为拟定的设计规则，并非当前原型已实现的完整比赛逻辑。
-  后续可通过参数化公式调整数值，并通过测试验证判定结果与比赛体验。
 </p>
 
     </article>
@@ -724,7 +723,7 @@ tbody td:first-child{white-space:nowrap;font-weight:700}th{background:#f0ede5;fo
         <li><b>成长限制：</b>优势属性获得更多成长，其他属性适度提升或保持不变，保留球员之间的差异。</li>
       </ul>
       <p class="small">
-        以上为建议设计。升星属性增幅与具体成长公式尚待确定；
+        升星属性增幅与具体成长公式尚待确定；
         碎片成本按资源系统方案设定，相关机制尚未在当前原型中实现。
       </p>
     </article>
@@ -945,7 +944,7 @@ tbody td:first-child{white-space:nowrap;font-weight:700}th{background:#f0ede5;fo
         <div class="sim-bar-row"><span>力量型</span><div class="sim-bar-track"><div class="sim-bar-fill blue" style="width:50.8%"></div></div><b>50.8%</b></div>
         <div class="sim-bar-row"><span>技巧型</span><div class="sim-bar-track"><div class="sim-bar-fill" style="width:61.7%"></div></div><b>61.7%</b></div>
       </div>
-      <p class="sim-note">样本：每类阵容 120 场。该结果用于发现差异，不直接等同于最终平衡结论。</p>
+      <p class="sim-note">样本：每类阵容 120 场。</p>
     </article>
     <article class="card">
       <div class="num">05 / TACTIC TEST</div>
@@ -1016,7 +1015,7 @@ tbody td:first-child{white-space:nowrap;font-weight:700}th{background:#f0ede5;fo
     <h3>我的工作与 AI 的分工</h3>
     <p><b>我负责：</b>提出自动模拟需求、明确测试问题和控制条件、选择观察指标、比较数据、识别异常，并根据结果确定下一轮排查与验证方向。</p>
     <p><b>AI 辅助：</b>生成和修改 Lua 模块与模拟脚本、执行批量对局、自动记录和汇总测试数据。</p>
-    <p class="small">项目说明：本节展示的是自动对战模拟与数值验证版本的实际测试记录；它与前文网页原型及玩法策划案的实现范围并不完全相同。抽卡收集、碎片养成和局内道具等其他系统仍需分别验证。模拟数据为阶段性结果，不代表最终平衡结论。</p>
+    <p class="small"></p>
   </div>
 </section>
 
@@ -1060,12 +1059,7 @@ tbody td:first-child{white-space:nowrap;font-weight:700}th{background:#f0ede5;fo
   </div>
 
   <div class="callout" style="margin-top:14px">
-    <h3>建议记录的关键指标</h3>
-    <p>
-      胜率、单局时长、球权争夺成功率、传球成功率、射门转化率、
-      道具使用次数与使用后的局势变化、不同星级球员的表现差异。
-      这些指标需在对应机制实现并具备数据记录能力后进行采集。
-    </p>
+
   </div>
 </section>
 <section class="section"><div class="head"><div><div class="kicker">09 / PROTOTYPE SCOPE</div><h2>当前原型范围</h2></div></div><div class="callout"><h3>原型定位：验证核心体验的基础演示</h3><p>网页原型用于展示基础界面与交互方向；自动对战模拟版本另行实现并完成了阶段性功能验收和数值测试。两者展示范围不同。抽卡收集、碎片养成和局内道具等机制仍以策划方案为主，尚未全部接入当前原型或完成验证。</p></div></section>

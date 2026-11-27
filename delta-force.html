@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三角洲行动｜枪械改装系统分析</title>
+
+<style>
+:root {
+  --bg: #101820;
+  --panel: #192630;
+  --panel-light: #22323d;
+  --gold: #c6a66b;
+  --text: #e9edf0;
+  --muted: #a4b0b8;
+  --line: rgba(198,166,107,.25);
+  --green: #8cae9a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #eef0ed;
+  color: #26323a;
+  line-height: 1.85;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  background: #101820;
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #e9edf0;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.back {
+  font-size: 13px;
+  color: #c3ccd1;
+}
+
+.back:hover {
+  color: var(--gold);
+}
+
+.hero {
+  background:
+    linear-gradient(110deg, rgba(12,22,30,.97), rgba(24,42,52,.91)),
+    linear-gradient(135deg, #263c46, #101820);
+  color: white;
+  padding: 85px 8% 75px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "M7";
+  position: absolute;
+  right: 5%;
+  bottom: -85px;
+  font-size: 280px;
+  font-weight: 900;
+  color: rgba(255,255,255,.035);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1050px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(29px, 5vw, 46px);
+  line-height: 1.4;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  max-width: 690px;
+  color: #bdc8ce;
+  font-size: 14px;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  color: #c6a66b;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 45px auto;
+  padding: 0 22px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 13px;
+  margin-bottom: 35px;
+}
+
+.stat {
+  background: white;
+  padding: 23px 18px;
+  border: 1px solid #e3e6e3;
+  border-top: 3px solid var(--gold);
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  color: #263640;
+  margin-bottom: 5px;
+}
+
+.stat span {
+  font-size: 12px;
+  color: #78858b;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 215px minmax(0,1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.sidebar {
+  background: white;
+  padding: 22px 18px;
+  position: sticky;
+  top: 20px;
+  border: 1px solid #e3e6e3;
+}
+
+.sidebar h3 {
+  font-size: 13px;
+  color: #9a8054;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.sidebar a {
+  display: block;
+  font-size: 12px;
+  color: #647078;
+  padding: 8px 5px;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.sidebar a:hover {
+  color: #a07b42;
+  padding-left: 10px;
+}
+
+.content {
+  min-width: 0;
+}
+
+.section {
+  background: white;
+  padding: 30px;
+  margin-bottom: 22px;
+  border: 1px solid #e2e6e3;
+  scroll-margin-top: 20px;
+}
+
+.section-head {
+  border-bottom: 1px solid #e8e9e5;
+  padding-bottom: 16px;
+  margin-bottom: 23px;
+}
+
+.section-no {
+  color: #ad9060;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.section h2 {
+  font-size: 22px;
+  color: #263640;
+  margin-top: 4px;
+}
+
+.section h3 {
+  font-size: 16px;
+  margin: 25px 0 12px;
+  color: #344751;
+}
+
+.section p {
+  font-size: 13px;
+  color: #5e6a70;
+  margin-bottom: 13px;
+}
+
+.highlight {
+  background: #f4f2eb;
+  border-left: 3px solid var(--gold);
+  padding: 17px 20px;
+  margin: 18px 0;
+  font-size: 13px;
+  color: #46545b;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  margin: 15px 0 20px;
+  white-space: nowrap;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+th {
+  background: #243640;
+  color: #e8ecec;
+  font-weight: 500;
+}
+
+th, td {
+  padding: 11px 12px;
+  border: 1px solid #e4e8e5;
+  text-align: center;
+}
+
+td {
+  color: #52616a;
+}
+
+tr:nth-child(even) td {
+  background: #f6f7f5;
+}
+
+.note {
+  font-size: 11px !important;
+  color: #929b9d !important;
+}
+
+.tag {
+  display: inline-block;
+  background: #f1eee6;
+  color: #94794e;
+  padding: 4px 10px;
+  font-size: 11px;
+  margin: 3px;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+  margin: 17px 0;
+}
+
+.mini-card {
+  padding: 18px;
+  background: #f5f6f3;
+  border: 1px solid #e5e8e3;
+}
+
+.mini-card h4 {
+  color: #344751;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.mini-card p {
+  font-size: 12px;
+  margin: 0;
+}
+
+.result-card {
+  background: #192b34;
+  color: #e9edf0;
+  padding: 25px;
+  margin: 18px 0;
+}
+
+.result-card h3 {
+  color: var(--gold);
+  margin-top: 0;
+}
+
+.result-card p {
+  color: #c3cdd1;
+}
+
+.result-card strong {
+  color: #e2c58d;
+}
+
+.footer {
+  background: #101820;
+  color: #aebbc0;
+  text-align: center;
+  padding: 35px 20px;
+  font-size: 12px;
+}
+
+.footer strong {
+  display: block;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.pdf-link {
+  display: inline-block;
+  padding: 12px 23px;
+  background: #b29460;
+  color: #fff;
+  font-size: 13px;
+  margin-top: 15px;
+  transition: .2s;
+}
+
+.pdf-link:hover {
+  background: #947747;
+}
+
+@media(max-width:760px) {
+  .hero {
+    padding: 60px 7%;
+  }
+
+  .hero::after {
+    font-size: 150px;
+    right: -15px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 0 10px;
+  }
+
+  .section {
+    padding: 22px 17px;
+  }
+
+  .grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .section h2 {
+    font-size: 19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">GAME DESIGN PORTFOLIO</div>
+  <a class="back" href="index.html">← 返回作品集首页</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">DELTA FORCE / WEAPON SYSTEM ANALYSIS</div>
+    <h1>《三角洲行动》<br>烽火地带枪械改装系统与配件平衡性分析</h1>
+    <p>
+      以 M7 与 SCAR-H 为研究对象，从枪械基础属性、配件槽位、
+      配件组合收益及整套改装成本入手，通过实机记录与对照测试，
+      分析枪械改装系统中的属性取舍和玩家决策。
+    </p>
+    <div class="hero-meta">
+      <span>研究模式：烽火地带</span>
+      <span>研究对象：M7 / SCAR-H</span>
+      <span>作者：雷春</span>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+<div class="stats">
+  <div class="stat">
+    <strong>02</strong>
+    <span>研究枪械</span>
+  </div>
+  <div class="stat">
+    <strong>04</strong>
+    <span>M7 枪管枪口组合测试</span>
+  </div>
+  <div class="stat">
+    <strong>759,077</strong>
+    <span>M7 整套配置成本（哈夫币）</span>
+  </div>
+  <div class="stat">
+    <strong>13 P</strong>
+    <span>完整分析报告</span>
+  </div>
+</div>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <h3>CONTENTS / 目录</h3>
+  <nav>
+    <a href="#s1">01 系统结构拆解</a>
+    <a href="#s2">02 M7 枪械分析</a>
+    <a href="#s3">03 M7 组合测试</a>
+    <a href="#s4">04 SCAR-H 分析</a>
+    <a href="#s5">05 配置成本比较</a>
+    <a href="#s6">06 系统设计思考</a>
+    <a href="#s7">07 DPS 与 TTK</a>
+    <a href="#conclusion">08 总结</a>
+  </nav>
+</aside>
+
+<div class="content">
+
+<section class="section" id="s1">
+  <div class="section-head">
+    <div class="section-no">01 / SYSTEM STRUCTURE</div>
+    <h2>枪械改装系统拆解</h2>
+  </div>
+
+  <p>
+    从玩家使用角度看，枪械改装系统可以拆分为四个相互关联的部分：
+    枪械本体、配件槽位、配件属性与价格、最终配置方案。
+    玩家并非单独追求某一项属性最大化，而是在槽位条件允许的情况下，
+    组合多个配件形成符合自身需求的整套方案。
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <tr><th>系统组成</th><th>玩家需要处理的问题</th><th>对配置决策的影响</th></tr>
+    <tr><td>枪械本体</td><td>基础伤害、射程、后坐力、操控、射速</td><td>决定枪械初始定位与改装空间</td></tr>
+    <tr><td>配件槽位</td><td>槽位类型、安装限制、额外槽位</td><td>决定可选配件范围与组合可能性</td></tr>
+    <tr><td>配件属性</td><td>属性提升、属性损失、特殊效果</td><td>形成不同方案之间的收益与代价</td></tr>
+    <tr><td>价格与方案</td><td>官方标价、市场成交价、整套成本</td><td>影响玩家是否采用该方案</td></tr>
+  </table>
+  </div>
+
+  <h3>改装决策流程</h3>
+  <div class="highlight">
+    确定枪械及使用场景 → 选择目标属性 → 选择枪管、枪口等配件
+    → 检查槽位与最终面板 → 结合整套成本决定是否采用
+  </div>
+
+  <p>
+    本次记录中，M7 与 SCAR-H 体现出不同的配置目标：
+    M7 侧重远距离架点，同时保留中近距离作战能力；
+    SCAR-H 则主要用于中近距离推进、跑刀或自保。
+  </p>
+</section>
+
+<section class="section" id="s2">
+  <div class="section-head">
+    <div class="section-no">02 / M7 ANALYSIS</div>
+    <h2>M7 枪械与配件分析</h2>
+  </div>
+
+  <h3>2.1 M7 裸枪基础属性</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>属性</th><th>裸枪数值</th></tr>
+    <tr><td>基础伤害</td><td>37</td></tr>
+    <tr><td>优势射程</td><td>50 m</td></tr>
+    <tr><td>后坐力控制</td><td>34</td></tr>
+    <tr><td>操控速度</td><td>51</td></tr>
+    <tr><td>据枪稳定性</td><td>58</td></tr>
+    <tr><td>腰际射击精度</td><td>43</td></tr>
+    <tr><td>护甲伤害</td><td>40</td></tr>
+    <tr><td>射速</td><td>649 发/分</td></tr>
+    <tr><td>弹匣容量</td><td>20</td></tr>
+    <tr><td>枪口初速</td><td>630 m/s</td></tr>
+    <tr><td>枪声传播距离</td><td>600 m</td></tr>
+  </table>
+  </div>
+
+  <div class="highlight">
+    个人体验上，M7 伤害较高、稳定性较强，整体性能较均衡，
+    远距离表现突出，同时并非完全缺乏中近距离作战能力。
+    主要使用倾向为远距离架点。
+  </div>
+
+  <h3>2.2 M7 枪管配件对比</h3>
+  <div class="table-wrap">
+  <table>
+    <tr>
+      <th>枪管</th><th>价格</th><th>伤害</th><th>射程</th>
+      <th>后坐力</th><th>操控</th><th>据枪</th><th>腰射</th><th>初速</th>
+    </tr>
+    <tr><td>裸枪</td><td>—</td><td>37</td><td>50</td><td>34</td><td>51</td><td>58</td><td>43</td><td>630</td></tr>
+    <tr><td>灵蜥短枪管</td><td>23,153</td><td>37</td><td>35</td><td>39</td><td>48</td><td>未记录</td><td>59</td><td>441</td></tr>
+    <tr><td>实用长枪管组合</td><td>53,214</td><td>37</td><td>59</td><td>43</td><td>38</td><td>60</td><td>31</td><td>743</td></tr>
+    <tr><td>堤风超长枪管组合</td><td>153,672</td><td>39</td><td>65</td><td>未记录</td><td>46</td><td>61</td><td>39</td><td>819</td></tr>
+  </table>
+  </div>
+
+  <p>
+    灵蜥短枪管价格较低，能够提高后坐力控制与腰射精度，
+    但会缩短优势射程并降低枪口初速，同时与导轨脚架存在槽位冲突。
+  </p>
+  <p>
+    实用长枪管组合提高优势射程、后坐力控制和据枪稳定性，
+    但操控速度与腰射精度下降。
+  </p>
+  <p>
+    堤风超长枪管组合提供更高的伤害、优势射程、据枪稳定性与枪口初速，
+    并增加上贴片槽位，但价格明显更高。
+  </p>
+
+  <div class="highlight">
+    堤风超长枪管组合约为实用长枪管组合价格的 2.9 倍、
+    灵蜥短枪管的 6.6 倍。额外属性收益与槽位价值是否值得投入，
+    是玩家需要考虑的问题。
+  </div>
+
+  <h3>2.3 M7 枪口配件分析</h3>
+  <p>
+    本次记录的 14 款枪口配件中，基础伤害与护甲伤害均未发生变化。
+    不同配件主要通过后坐力控制、操控速度、据枪稳定性、
+    优势射程、枪口初速及枪声传播距离形成差异。
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <tr><th>配件</th><th>品质</th><th>价格</th><th>后坐力</th><th>操控</th><th>据枪</th><th>腰射</th><th>射程</th><th>初速</th><th>传播</th></tr>
+    <tr><td>实用消焰器</td><td>绿</td><td>3,526</td><td>36</td><td>51</td><td>58</td><td>43</td><td>50</td><td>630</td><td>600</td></tr>
+    <tr><td>实用消音器</td><td>蓝</td><td>17,529</td><td>36</td><td>51</td><td>60</td><td>43</td><td>50</td><td>630</td><td>420</td></tr>
+    <tr><td>钢制膛口制退器</td><td>蓝</td><td>12,729</td><td>40</td><td>51</td><td>57</td><td>43</td><td>50</td><td>630</td><td>600</td></tr>
+    <tr><td>炽火抑制器</td><td>紫</td><td>20,113</td><td>40</td><td>50</td><td>58</td><td>43</td><td>50</td><td>630</td><td>600</td></tr>
+    <tr><td>钛金竞赛制退器</td><td>紫</td><td>51,762</td><td>46</td><td>48</td><td>58</td><td>43</td><td>50</td><td>630</td><td>600</td></tr>
+    <tr><td>轻语战术消音器</td><td>紫</td><td>69,613</td><td>40</td><td>46</td><td>60</td><td>39</td><td>59</td><td>743</td><td>420</td></tr>
+    <tr><td>海神消焰器</td><td>紫</td><td>32,979</td><td>41</td><td>51</td><td>58</td><td>43</td><td>50</td><td>630</td><td>600</td></tr>
+    <tr><td>堡垒水平补偿器</td><td>紫</td><td>46,412</td><td>43</td><td>51</td><td>58</td><td>43</td><td>50</td><td>630</td><td>600</td></tr>
+    <tr><td>沙暴垂直补偿器</td><td>紫</td><td>46,433</td><td>43</td><td>51</td><td>58</td><td>43</td><td>50</td><td>630</td><td>600</td></tr>
+    <tr><td>死寂消音器</td><td>紫</td><td>47,974</td><td>42</td><td>38</td><td>53</td><td>43</td><td>62</td><td>781</td><td>300</td></tr>
+    <tr><td>M7 实用消音器</td><td>紫</td><td>37,543</td><td>42</td><td>47</td><td>60</td><td>43</td><td>50</td><td>630</td><td>300</td></tr>
+    <tr><td>先进多口径消音器</td><td>紫</td><td>51,461</td><td>43</td><td>45</td><td>58</td><td>39</td><td>59</td><td>743</td><td>300</td></tr>
+    <tr><td>薪火螺旋消焰器</td><td>紫</td><td>21,014</td><td>38</td><td>51</td><td>59</td><td>43</td><td>50</td><td>630</td><td>600</td></tr>
+    <tr><td>FCC 双流制退器</td><td>紫</td><td>60,922</td><td>44</td><td>47</td><td>61</td><td>43</td><td>50</td><td>630</td><td>600</td></tr>
+  </table>
+  </div>
+
+  <p>
+    死寂消音器在本次记录中将射速从 649 发/分降低至 565 发/分，
+    同时带来射程、初速等属性变化。考虑到整局战斗仍可能出现中近距离交战，
+    我更倾向先进多口径消音器。
+  </p>
+</section>
+
+<section class="section" id="s3">
+  <div class="section-head">
+    <div class="section-no">03 / COMBINATION TEST</div>
+    <h2>M7 枪管 × 枪口组合测试</h2>
+  </div>
+
+  <p>
+    为进一步观察枪管与枪口组合后的属性变化，
+    我将堤风超长枪管组合、实用长枪管组合分别与死寂消音器、
+    先进多口径消音器搭配，形成四组对照。
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <tr>
+      <th>组合</th><th>枪管</th><th>枪口</th><th>伤害</th>
+      <th>射程</th><th>后坐力</th><th>操控</th>
+      <th>据枪</th><th>腰射</th><th>护甲</th><th>射速</th><th>初速</th>
+    </tr>
+    <tr><td>A</td><td>堤风超长</td><td>死寂消音器</td><td>39</td><td>77</td><td>42</td><td>33</td><td>56</td><td>39</td><td>42</td><td>565</td><td>970</td></tr>
+    <tr><td><strong>B</strong></td><td>堤风超长</td><td>先进多口径</td><td>39</td><td>74</td><td>43</td><td>40</td><td>61</td><td>35</td><td>42</td><td>649</td><td>932</td></tr>
+    <tr><td>C</td><td>实用长</td><td>死寂消音器</td><td>37</td><td>71</td><td>51</td><td>33</td><td>57</td><td>31</td><td>40</td><td>565</td><td>895</td></tr>
+    <tr><td>D</td><td>实用长</td><td>先进多口径</td><td>37</td><td>68</td><td>52</td><td>40</td><td>62</td><td>27</td><td>40</td><td>649</td><td>857</td></tr>
+  </table>
+  </div>
+
+  <h3>组合差异分析</h3>
+  <p>
+    在四组测试中，将死寂消音器替换为先进多口径消音器，
+    两种枪管下均呈现相同方向的面板变化：
+    优势射程减少 3 m、后坐力控制增加 1、操控速度增加 7、
+    据枪稳定性增加 5、腰射精度减少 4、枪口初速减少 38 m/s，
+    射速增加 84 发/分。
+  </p>
+
+  <p>
+    将堤风超长枪管组合替换为实用长枪管组合，
+    基础伤害减少 2、优势射程减少 6 m、后坐力控制增加 9、
+    据枪稳定性增加 1、腰射精度减少 8、护甲伤害减少 2、
+    枪口初速减少 75 m/s。
+  </p>
+
+  <div class="result-card">
+    <h3>最终选择：B 组</h3>
+    <p><strong>堤风超长枪管组合 + 先进多口径消音器</strong></p>
+    <p>
+      选择理由：保留射速，同时兼顾远距离架点和中近距离作战。
+      该方案保留了 649 发/分的射速，在远距离属性和中近距离作战能力之间
+      取得了我更认可的平衡。实战使用效果良好。
+    </p>
+  </div>
+</section>
+
+<section class="section" id="s4">
+  <div class="section-head">
+    <div class="section-no">04 / SCAR-H ANALYSIS</div>
+    <h2>SCAR-H 枪械与配件分析</h2>
+  </div>
+
+  <h3>4.1 SCAR-H 裸枪基础属性</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>属性</th><th>裸枪数值</th></tr>
+    <tr><td>官方标示价格</td><td>10,602 哈夫币</td></tr>
+    <tr><td>基础伤害</td><td>40</td></tr>
+    <tr><td>优势射程</td><td>40 m</td></tr>
+    <tr><td>后坐力控制</td><td>40</td></tr>
+    <tr><td>操控速度</td><td>58</td></tr>
+    <tr><td>据枪稳定性</td><td>55</td></tr>
+    <tr><td>腰射精度</td><td>45</td></tr>
+    <tr><td>护甲伤害</td><td>41</td></tr>
+    <tr><td>射速</td><td>585 发/分</td></tr>
+    <tr><td>枪口初速</td><td>630 m/s</td></tr>
+    <tr><td>枪声传播距离</td><td>600 m</td></tr>
+  </table>
+  </div>
+
+  <h3>4.2 改装槽位结构</h3>
+  <p>
+    SCAR-H 共记录到 12 个改装槽位：
+    枪管、枪口、瞄准镜、前握把、后握把、左导轨、右导轨、
+    上导轨、侧瞄具、枪托、弹匣和弹匣座。
+  </p>
+  <p>
+    上、左、右三个导轨具有分类筛选，可按增益属性与类型筛选；
+    三个导轨可安装护木片和战术设备。
+  </p>
+  <p>
+    海狸长枪管额外提供四个槽位：导轨脚架、上贴片、左贴片和右贴片。
+    其中三个贴片槽位只能安装护木片，导轨脚架为实用导轨脚架。
+  </p>
+
+  <h3>4.3 SCAR-H 枪管对比</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>枪管</th><th>价格</th><th>射程</th><th>后坐力</th><th>操控</th><th>据枪</th><th>腰射</th><th>初速</th></tr>
+    <tr><td>零式短枪管</td><td>35,819</td><td>40</td><td>44</td><td>66</td><td>49</td><td>53</td><td>630</td></tr>
+    <tr><td>实用标准枪管</td><td>21,231</td><td>42</td><td>43</td><td>58</td><td>55</td><td>45</td><td>630</td></tr>
+    <tr><td>海狸长枪管</td><td>29,419</td><td>52</td><td>49</td><td>51</td><td>59</td><td>33</td><td>819</td></tr>
+  </table>
+  </div>
+
+  <h3>4.4 SCAR-H 枪口配件补充</h3>
+  <p>
+    SCAR-H 枪口配件中，除新增的蛛网钛制制退器外，
+    其余对应配件的属性变化与此前 M7 枪口配件记录一致。
+    蛛网钛制制退器为紫色配件，价格 40,047 哈夫币；
+    相对 SCAR-H 裸枪，后坐力控制增加 7、
+    据枪稳定性减少 2、腰射精度增加 8。
+  </p>
+</section>
+
+<section class="section" id="s5">
+  <div class="section-head">
+    <div class="section-no">05 / BUILD & COST</div>
+    <h2>两套实际配置与成本比较</h2>
+  </div>
+
+  <div class="grid-two">
+    <div class="mini-card">
+      <h4>M7 / 远距离架点</h4>
+      <p>堤风超长枪管组合 + 先进多口径消音器</p>
+      <p>整套成本：759,077 哈夫币</p>
+      <p>包含枪械本体</p>
+    </div>
+    <div class="mini-card">
+      <h4>SCAR-H / 中近距离自保</h4>
+      <p>海狸长枪管、实用消焰器、实用垂直握把及其他配件</p>
+      <p>整套成本：约 240,000 哈夫币</p>
+      <p>包含枪械本体</p>
+    </div>
+  </div>
+
+  <h3>5.1 M7 实际配置面板</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>属性</th><th>最终记录</th></tr>
+    <tr><td>基础伤害</td><td>39</td></tr>
+    <tr><td>优势射程</td><td>74 m</td></tr>
+    <tr><td>后坐力控制</td><td>43</td></tr>
+    <tr><td>操控速度</td><td>40</td></tr>
+    <tr><td>据枪稳定性</td><td>61</td></tr>
+    <tr><td>腰射精度</td><td>35</td></tr>
+    <tr><td>护甲伤害</td><td>42</td></tr>
+    <tr><td>射速</td><td>649 发/分</td></tr>
+    <tr><td>枪口初速</td><td>932 m/s</td></tr>
+    <tr><td>枪声传播距离</td><td>300 m</td></tr>
+  </table>
+  </div>
+
+  <h3>5.2 SCAR-H 实际配置面板</h3>
+  <p>
+    配置包括海狸长枪管、实用消焰器、实用垂直握把、
+    SCAR-H 30 发弹匣、弹匣座、微型瞄具增高架、
+    微型红点瞄准镜、M7 稳定后握把和核心导轨枪托。
+    海狸长枪管额外提供的四个槽位均未安装配件。
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <tr><th>属性</th><th>最终记录</th></tr>
+    <tr><td>基础伤害</td><td>40</td></tr>
+    <tr><td>优势射程</td><td>52 m</td></tr>
+    <tr><td>后坐力控制</td><td>56</td></tr>
+    <tr><td>操控速度</td><td>50</td></tr>
+    <tr><td>据枪稳定性</td><td>59</td></tr>
+    <tr><td>腰射精度</td><td>33</td></tr>
+    <tr><td>护甲伤害</td><td>41</td></tr>
+    <tr><td>射速</td><td>585 发/分</td></tr>
+    <tr><td>枪口初速</td><td>893 m/s</td></tr>
+  </table>
+  </div>
+
+  <h3>5.3 成本横向比较</h3>
+  <div class="table-wrap">
+  <table>
+    <tr><th>比较项目</th><th>M7 代表配置</th><th>SCAR-H 代表配置</th></tr>
+    <tr><td>整套成本</td><td>759,077</td><td>约 240,000</td></tr>
+    <tr><td>包含枪械本体</td><td>是</td><td>是</td></tr>
+    <tr><td>主要用途</td><td>远距离架点，兼顾中近距离</td><td>中近距离推进、跑刀与自保</td></tr>
+    <tr><td>个人判断</td><td>高投入，偏向特定战斗需求</td><td>当前成本已足够，不追求满改</td></tr>
+  </table>
+  </div>
+
+  <div class="highlight">
+    M7 配置比 SCAR-H 配置高约 519,077 哈夫币，
+    约为其 3.16 倍。两套方案体现出不同的战术需求与成本选择。
+  </div>
+
+  <p class="note">
+    注：以上价格均按游戏内官方标示价格统计，包含枪械本体。
+    实际购买时，市场价格可能发生波动。
+  </p>
+</section>
+
+<section class="section" id="s6">
+  <div class="section-head">
+    <div class="section-no">06 / DESIGN THINKING</div>
+    <h2>系统观察与设计思考</h2>
+  </div>
+
+  <h3>6.1 配件选择体现多维权衡</h3>
+  <p>
+    本次 M7 枪口测试显示，配件并非只提供单向增益。
+    例如先进多口径消音器相较死寂消音器，
+    在组合中牺牲少量射程与初速，换取更高操控、
+    据枪稳定性和射速。玩家需要结合自身交战距离与战斗节奏进行取舍。
+  </p>
+
+  <h3>6.2 额外槽位具有潜在价值，但不等于即时收益</h3>
+  <p>
+    SCAR-H 海狸长枪管增加四个额外槽位，
+    为玩家提供了进一步调整的空间。
+    但如果玩家没有安装对应配件，这些槽位并不会自动转化为面板收益。
+    系统分析时需要区分“解锁了配置空间”和“实际获得了属性提升”。
+  </p>
+
+  <h3>6.3 成本影响玩家的方案边界</h3>
+  <p>
+    M7 整套方案投入较高，玩家会根据地图交战距离和当前资金决定是否使用；
+    SCAR-H 则以约 24 万哈夫币的配置满足当前用途。
+    玩家并非始终追求理论面板最高，而是在预期收益、使用场景与战备成本之间做出选择。
+  </p>
+</section>
+
+<section class="section" id="s7">
+  <div class="section-head">
+    <div class="section-no">07 / DPS & TTK</div>
+    <h2>DPS 与 TTK 计算</h2>
+  </div>
+
+  <p>
+    为了进一步比较不同枪械配置的输出表现，
+    本次分析使用 DPS 与理论 TTK 作为辅助参考。
+  </p>
+
+  <div class="highlight">
+    DPS = （单发伤害 × 射速）÷ 60<br>
+    TTK = （目标血量 ÷ 单发实际伤害 − 1）÷（射速 ÷ 60）
+  </div>
+
+  <p class="note">
+    TTK 按连续命中所需的射击间隔计算。下表采用 100 血目标、
+    无甲伤害口径，实际战斗还会受到命中、射击间隔和其他游戏机制影响。
+  </p>
+
+  <div class="table-wrap">
+  <table>
+    <tr>
+      <th>配置</th><th>单发伤害</th><th>射速 RPM</th>
+      <th>理论 DPS</th><th>100 血所需发数</th><th>理论 TTK</th>
+    </tr>
+    <tr><td>裸枪 M7</td><td>37</td><td>649</td><td>400.2</td><td>3</td><td>0.184 s</td></tr>
+    <tr><td>先进多口径消音器组合</td><td>39</td><td>649</td><td>421.8</td><td>3</td><td>0.184 s</td></tr>
+    <tr><td>死寂消音器组合</td><td>39</td><td>565</td><td>367.2</td><td>3</td><td>0.212 s</td></tr>
+    <tr><td>裸枪 SCAR-H</td><td>40</td><td>585</td><td>390</td><td>3</td><td>0.205 s</td></tr>
+  </table>
+  </div>
+
+  <div class="highlight">
+    先进多口径消音器组合的单发伤害虽然有所提升，
+    但 100 血目标仍需要 3 发，理论 TTK 与裸枪 M7 基本相同。
+    死寂消音器组合则由于射速降低，理论 TTK 增加约 0.028 秒。
+  </div>
+
+  <h3>关于死寂消音器的设计判断</h3>
+  <p>
+    我将 M7 与 SCAR-H 放在一起对比，
+    是因为它们代表了我两种不同的战术需求：
+    高容错的远距离架枪（满改 M7）与低成本的中近距离自保（低改 SCAR-H）。
+  </p>
+  <p>
+    从系统设计角度来看，我认为死寂消音器是一个过度追求极致使用场景的设计。
+    它通过牺牲射速换取其他属性，但在写实 FPS 的实战环境中，
+    玩家并不总是处于长距离对枪状态，中近距离遭遇战同样不可避免。
+  </p>
+  <p>
+    射速从 649 降至 565 后，DPS 和理论 TTK 均出现明显变化。
+    M7 的核心价值在于泛用性，而不是成为一把极致的远距离狙击枪。
+    在游戏中已有专业连狙与栓狙的情况下，
+    过度牺牲近距离容错可能会缩小 M7 原本的适用场景。
+  </p>
+  <p>
+    此外，配件的实际成交价也可以作为玩家需求的观察指标。
+    一个配件的数值设计是否合理，
+    除了理论面板，还可以结合实际使用率与市场经济表现进一步观察。
+  </p>
+</section>
+
+<section class="section" id="conclusion">
+  <div class="section-head">
+    <div class="section-no">08 / CONCLUSION</div>
+    <h2>总结</h2>
+  </div>
+
+  <div class="result-card">
+    <h3>核心结论</h3>
+    <p>
+      枪械改装并非单纯追求属性最大化，
+      而是在枪械定位、配件收益、槽位条件、使用场景与战备成本之间寻找平衡。
+    </p>
+    <p>
+      本次分析通过 M7 与 SCAR-H 两种枪械的实际测试，
+      对比不同配件组合的收益与代价，
+      并结合 DPS、TTK 和成本分析形成个人配置判断。
+    </p>
+  </div>
+
+  <h3>个人分析成果</h3>
+  <div>
+    <span class="tag">系统结构拆解</span>
+    <span class="tag">枪械属性记录</span>
+    <span class="tag">配件组合测试</span>
+    <span class="tag">成本收益比较</span>
+    <span class="tag">DPS / TTK 计算</span>
+    <span class="tag">系统设计思考</span>
+  </div>
+
+  <p class="note">
+    本作品基于个人游戏体验与手游实机数据记录完成。
+    游戏内价格及市场交易价格可能随版本和市场环境变化。
+  </p>
+
+  <div style="text-align:center;margin-top:25px">
+    <p><strong>完整原始分析报告（PDF）</strong></p>
+    <a class="pdf-link" href="delta-force-report.pdf" target="_blank">
+      查看 / 下载 13 页完整报告 ↗
+    </a>
+    <p class="note">请将 PDF 文件上传至网站仓库根目录，并命名为 delta-force-report.pdf</p>
+  </div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="footer">
+  <strong>GAME DESIGN PORTFOLIO</strong>
+  <p>个人游戏策划作品集 · 雷春</p>
+  <p style="margin-top:8px">DELTA FORCE / WEAPON SYSTEM ANALYSIS</p>
+  <p style="margin-top:15px">
+    <a href="index.html">返回作品集首页 ↑</a>
+  </p>
+</footer>
+
+</body>
+</html>
